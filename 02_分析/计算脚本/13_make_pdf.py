@@ -38,6 +38,11 @@ ENTRIES = [
     (2, "（二）13 条绘图设置"),
     (1, "四、运行结果及总结分析"),
     (1, "五、感想及体会"),
+    (1, "附　录"),
+    (2, "附录 A　关键口径与影响"),
+    (2, "附录 B　过程材料与中间结果索引"),
+    (2, "附录 C　看板问答示例"),
+    (2, "附录 D　复现步骤与核对点"),
 ]
 
 
@@ -56,7 +61,7 @@ def pages():
 def locate(pgs):
     out = []
     for level, text in ENTRIES:
-        key = text.replace(" ", "")
+        key = text.replace(" ", "").replace("\u3000", "").replace("\t", "")
         page = None
         for i, p in enumerate(pgs, 1):
             if i < 3:
