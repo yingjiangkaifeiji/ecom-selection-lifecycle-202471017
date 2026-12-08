@@ -1,0 +1,4 @@
+﻿sale_id,date,product_id,platform,on_hand_前次快照,判定
+S002882,2026-03-01,P012,TikTokShop-UK,180,需求不足
+S003039,2026-03-16,P012,Amazon-US,180,需求不足
+S003051,2026-03-17,P012,Shopee-SG,180,需求不足
