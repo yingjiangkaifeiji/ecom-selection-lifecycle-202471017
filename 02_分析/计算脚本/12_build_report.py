@@ -299,14 +299,22 @@ def cover(doc):
     for i in range(4):
         cells[i].width = Cm(widths[i])
         cells[i].text = ""
-    for i, v in [(0, "备注"), (1, "如有大段抄袭\n或雷同文章均\n为不合格"), (2, "如有大段抄袭\n或雷同文章均\n为不合格")]:
-        p = cells[i].paragraphs[0]
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_before = Pt(2)
-        p.paragraph_format.space_after = Pt(2)
-        p.paragraph_format.line_spacing = 1.0
-        r = p.add_run(v)
-        set_font(r, BODY_FONT, 9 if i else 10.5)
+    merged = cells[1].merge(cells[2])
+    merged.text = ""
+    p = merged.paragraphs[0]
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(2)
+    p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.line_spacing = 1.0
+    r = p.add_run("如有大段抄袭或雷同文章均为不合格")
+    set_font(r, BODY_FONT, 9)
+    p0 = cells[0].paragraphs[0]
+    p0.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p0.paragraph_format.space_before = Pt(2)
+    p0.paragraph_format.space_after = Pt(2)
+    p0.paragraph_format.line_spacing = 1.0
+    r0 = p0.add_run("备注")
+    set_font(r0, BODY_FONT, 10.5)
     t.cell(0, 3).merge(t.cell(len(t.rows) - 1, 3))
     fix_table_layout(t, widths)
 
